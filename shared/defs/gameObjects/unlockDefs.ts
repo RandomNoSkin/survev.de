@@ -48,6 +48,13 @@ export const _allowedMeleeSkins = [
     "bowie_redtiger",
     "bowie_ice",
     "combat_banana",
+    "skeleton_rugged",
+    "skeleton_fade",
+    "skeleton_night",
+    "stiletto_ultraviolet",
+    "stiletto_gilded",
+    "chef_knife_modern",
+    "chef_knife_salmon",
 ];
 export const _allowedOutfits = [
     "outfitBase",
@@ -132,7 +139,13 @@ export const _allowedOutfits = [
     "outfitUmbra",
     "outfitLog",
     "outfitEarthElement",
+    "outfitWaterElement",
     "outfitMiniHakkero",
+    "outfitSunflowerTwilight",
+    "outfitEtherealBreeze",
+    "outfitVoidWarden",
+    "outfitAzureInferno",
+    "outfitWhirlwind",
 
     // resurviv skin accessories
     "outfitSnowman",
@@ -343,6 +356,7 @@ export const _allowedEmotes = [
     "emote_palm",
     "emote_smh",
     "emote_dove",
+    "emote_pudding",
     // pass_survivr3 space-themed emotes
     "emote_saturn",
     "emote_rocket",
@@ -560,11 +574,8 @@ export const UnlockDefs: Record<UnlockDefKey, UnlockDef> = {
             "emote_flagbosnia",
             "emote_logocloud",
             "emote_logotwins",
-            "emote_pudding",
             "death_none",
             "death_basic",
-            "death_snowflake",
-            "death_playing_cards"
             /* use this to unlock everything :)
             ...new Set([
                 ...allowedOutfits,
