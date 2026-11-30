@@ -354,7 +354,7 @@ const BaseDefs: Record<string, MeleeDef> = {
             tint: 0xffffff,
         },
     },
-        wakizashi: {
+    wakizashi: {
         name: "Wakizashi",
         type: "melee",
         quality: 0,
@@ -404,6 +404,122 @@ const BaseDefs: Record<string, MeleeDef> = {
             scale: {
                 x: 0.35,
                 y: 0.35,
+            },
+            tint: 0xffffff,
+        },
+    },
+    skeleton_knife: {
+        name: "Skeleton Knife",
+        type: "melee",
+        quality: 0,
+        autoAttack: false,
+        switchDelay: 0.25,
+        damage: 24,
+        obstacleDamage: 1,
+        noPotatoSwap: true,
+        noDropOnDeath: true,
+        attack: {
+            offset: {
+                x: 1.35,
+                y: 0,
+            },
+            rad: 0.9,
+            damageTimes: [0.1],
+            cooldownTime: 0.25,
+        },
+        speed: {
+            equip: 1,
+        },
+        anim: {
+            idlePose: "fists",
+            attackAnims: ["cut", "thrust"],
+            deployAnims: ["bayonet_unsheathe"],
+            deployAnimTime: 0.65,
+            idleAnims: ["knife_inspect"],
+            idleAnimTime: 1.15,
+        },
+        sound: {
+            pickup: "frag_pickup_01",
+            swing: "knife_swing_01",
+            deploy: "knife_deploy_01",
+            playerHit: "knife_hit_01",
+        },
+        lootImg: {
+            sprite: "loot-melee-skeleton-knife-rugged.img",
+            tint: 0xffffff,
+            border: "loot-circle-outer-02.img",
+            borderTint: 0xffffff,
+            scale: 0.3,
+            rot: 0.785,
+        },
+        worldImg: {
+            sprite: "loot-melee-skeleton-knife-rugged.img",
+            pos: {
+                x: -0.5,
+                y: -32.5,
+            },
+            rot: 0.785,
+            scale: {
+                x: 0.35,
+                y: 0.35,
+            },
+            tint: 0xffffff,
+        },
+    },
+    stiletto_knife: {
+        name: "Stiletto Knife",
+        type: "melee",
+        quality: 0,
+        autoAttack: false,
+        switchDelay: 0.25,
+        damage: 24,
+        obstacleDamage: 1,
+        noPotatoSwap: true,
+        noDropOnDeath: true,
+        attack: {
+            offset: {
+                x: 1.35,
+                y: 0,
+            },
+            rad: 0.9,
+            damageTimes: [0.1],
+            cooldownTime: 0.25,
+        },
+        speed: {
+            equip: 1,
+        },
+        anim: {
+            idlePose: "fists",
+            attackAnims: ["cut", "thrust"],
+            deployAnims: ["bayonet_unsheathe"],
+            deployAnimTime: 0.65,
+            idleAnims: ["knife_inspect"],
+            idleAnimTime: 1.15,
+        },
+        sound: {
+            pickup: "frag_pickup_01",
+            swing: "knife_swing_01",
+            deploy: "knife_deploy_01",
+            playerHit: "knife_hit_01",
+        },
+        lootImg: {
+            sprite: "loot-melee-stiletto-ultraviolet.img",
+            tint: 0xffffff,
+            border: "loot-circle-outer-02.img",
+            borderTint: 0xffffff,
+            scale: 0.3,
+            rot: 0.785,
+        },
+        worldImg: {
+            sprite: "loot-melee-stiletto-ultraviolet.img",
+            pos: {
+                x: -0.5,
+                y: -32.5,
+            },
+            rot: 0.785,
+            scale: {
+                x: 0.4,
+                y: 0.32,
             },
             tint: 0xffffff,
         },
@@ -491,6 +607,10 @@ const BaseDefs: Record<string, MeleeDef> = {
         anim: {
             idlePose: "fists",
             attackAnims: ["cut", "thrust"],
+            deployAnims: ["bayonet_unsheathe"],
+            deployAnimTime: 0.65,
+            idleAnims: ["knife_inspect"],
+            idleAnimTime: 1.15,
         },
         sound: {
             pickup: "frag_pickup_01",
@@ -545,6 +665,10 @@ const BaseDefs: Record<string, MeleeDef> = {
         anim: {
             idlePose: "fists",
             attackAnims: ["cut", "thrust"],
+            deployAnims: ["bayonet_unsheathe"],
+            deployAnimTime: 0.65,
+            idleAnims: ["knife_inspect"],
+            idleAnimTime: 1.15,
         },
         sound: {
             pickup: "frag_pickup_01",
@@ -563,7 +687,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         worldImg: {
             sprite: "loot-melee-flip-technical.img",
             pos: {
-                x: 2.5,
+                x: 0.5,
                 y: -35.5,
             },
             rot: 0.82,
@@ -624,6 +748,64 @@ const BaseDefs: Record<string, MeleeDef> = {
             scale: {
                 x: 0.35,
                 y: 0.35,
+            },
+            tint: 0xffffff,
+        },
+    },
+    chef_knife: {
+        name: "Chef's Knife",
+        type: "melee",
+        quality: 0,
+        autoAttack: false,
+        switchDelay: 0.25,
+        damage: 24,
+        obstacleDamage: 1,
+        noPotatoSwap: true,
+        noDropOnDeath: true,
+        attack: {
+            offset: {
+                x: 1.35,
+                y: 0,
+            },
+            rad: 0.9,
+            damageTimes: [0.1],
+            cooldownTime: 0.25,
+        },
+        speed: {
+            equip: 1,
+        },
+        anim: {
+            idlePose: "chef_slash",
+            attackAnims: ["thrust"],
+            deployAnims: ["chef_knife_unsheathe"],
+            deployAnimTime: 0.65,
+            idleAnims: ["knife_inspect"],
+            idleAnimTime: 1.15,
+        },
+        sound: {
+            pickup: "frag_pickup_01",
+            swing: "knife_swing_01",
+            deploy: "knife_deploy_01",
+            playerHit: "knife_hit_01",
+        },
+        lootImg: {
+            sprite: "loot-melee-chef-knife-modern.img",
+            tint: 0xffffff,
+            border: "loot-circle-outer-02.img",
+            borderTint: 0xffffff,
+            scale: 0.3,
+            rot: 0.785,
+        },
+        worldImg: {
+            sprite: "loot-melee-chef-knife-modern.img",
+            pos: {
+                x: -0.5,
+                y: -37.5,
+            },
+            rot: 1.225,
+            scale: {
+                x: 0.32,
+                y: 0.32,
             },
             tint: 0xffffff,
         },
@@ -1780,6 +1962,76 @@ const SkinDefs: Record<string, MeleeDef> = {
             sprite: "loot-melee-ursus-rugged.img",
         },
     }),
+    skeleton_rugged: defineMeleeSkin("skeleton_knife", { // above OC design
+        name: "Skeleton Rugged",
+        creatorDiscordId: "1468016902650462313",
+        rarity: Rarity.Rare,
+        noPotatoSwap: false,
+        lootImg: { sprite: "loot-melee-skeleton-knife-rugged.img" },
+        worldImg: {
+            sprite: "loot-melee-skeleton-knife-rugged.img",
+        },
+    }),
+    skeleton_fade: defineMeleeSkin("skeleton_knife", { // above OC design
+        name: "Skeleton Fade",
+        creatorDiscordId: "1468016902650462313",
+        rarity: Rarity.Rare,
+        noPotatoSwap: false,
+        lootImg: { sprite: "loot-melee-skeleton-knife-fade.img" },
+        worldImg: {
+            sprite: "loot-melee-skeleton-knife-fade.img",
+        },
+    }),
+    skeleton_night: defineMeleeSkin("skeleton_knife", { // above OC design
+        name: "Skeleton Night",
+        creatorDiscordId: "1468016902650462313",
+        rarity: Rarity.Rare,
+        noPotatoSwap: false,
+        lootImg: { sprite: "loot-melee-skeleton-knife-night.img" },
+        worldImg: {
+            sprite: "loot-melee-skeleton-knife-night.img",
+        },
+    }),
+    stiletto_ultraviolet: defineMeleeSkin("stiletto_knife", { // above OC design
+        name: "Stiletto Ultraviolet",
+        creatorDiscordId: "1468016902650462313",
+        rarity: Rarity.Rare,
+        noPotatoSwap: false,
+        lootImg: { sprite: "loot-melee-stiletto-ultraviolet.img" },
+        worldImg: {
+            sprite: "loot-melee-stiletto-ultraviolet.img",
+        },
+    }),
+    stiletto_gilded: defineMeleeSkin("stiletto_knife", { // above OC design
+        name: "Stiletto Gilded",
+        creatorDiscordId: "1468016902650462313",
+        rarity: Rarity.Rare,
+        noPotatoSwap: false,
+        lootImg: { sprite: "loot-melee-stiletto-gilded.img" },
+        worldImg: {
+            sprite: "loot-melee-stiletto-gilded.img",
+        },
+    }),
+    chef_knife_modern: defineMeleeSkin("chef_knife", { // above OC design
+        name: "Chef's Modern",
+        creatorDiscordId: "1468016902650462313",
+        rarity: Rarity.Rare,
+        noPotatoSwap: false,
+        lootImg: { sprite: "loot-melee-chef-knife-modern.img" },
+        worldImg: {
+            sprite: "loot-melee-chef-knife-modern.img",
+        },
+    }),
+    chef_knife_salmon: defineMeleeSkin("chef_knife", { // above OC design
+        name: "Chef's Knife Salmon",
+        creatorDiscordId: "1468016902650462313",
+        rarity: Rarity.Rare,
+        noPotatoSwap: false,
+        lootImg: { sprite: "loot-melee-chef-knife-salmon.img" },
+        worldImg: {
+            sprite: "loot-melee-chef-knife-salmon.img",
+        },
+    }),
     ursus_jade: defineMeleeSkin("ursus", { // above OC design
         name: "Ursus Knife Jade",
         creatorDiscordId: "1468016902650462313",
@@ -1800,7 +2052,6 @@ const SkinDefs: Record<string, MeleeDef> = {
             sprite: "loot-melee-ursus-safari.img",
         },
     }),
-
     bowie_vintage: defineMeleeSkin("bowie", {
         name: "Bowie Vintage",
         rarity: Rarity.Rare,
