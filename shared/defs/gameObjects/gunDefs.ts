@@ -431,7 +431,7 @@ export const BaseDefs: Record<string, GunDef> = {
         shotSpread: 4,
         bulletCount: 1,
         bulletType: "bullet_scorpion",
-        upgraded: { gun: "modified_scorpion", cost: 5 },
+        upgraded: { gun: "modified_scorpion", cost: 4 },
         headshotMult: 1,
         speed: { equip: 0, attack: 0 },
         lootImg: {
@@ -3696,7 +3696,7 @@ export const BaseDefs: Record<string, GunDef> = {
         caseTiming: "shoot",
         ammo: "50AE",
         aimDelay: true,
-        ammoSpawnCount: 30,
+        ammoSpawnCount: 48,
         maxClip: 6,
         maxReload: 6,
         extendedClip: 6,

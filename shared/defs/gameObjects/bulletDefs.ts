@@ -1195,7 +1195,7 @@ export const BaseDefs: Record<string, BulletDef> = {
         piercing: true,
         pierceDamageMult: 0.5,
         pierceDistanceMult: 0.5,
-        maxPierce: 2,
+        maxPierce: 1,
     },
     bullet_m249: {
         type: "bullet",
