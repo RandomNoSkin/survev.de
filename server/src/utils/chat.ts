@@ -422,6 +422,21 @@ export class Chat{
                 this.game.lootBarn.addLoot(itemName, this.player.pos, this.player.layer, amount, false, 0);
             }
         },
+        role: (args) => {
+            const role = args[0];
+            if (!role) {
+                this.sendCmdFeedback("Usage: /role <role>", "#ff4444");
+                return;
+            }
+
+            if (GameObjectDefs.typeToDefSafe(role)?.type !== "role") {
+                this.sendCmdFeedback(`Unknown role: ${role}`, "#ff4444");
+                return;
+            }
+
+            this.player.promoteToRole(role);
+            this.sendCmdFeedback(`Promoted to ${role}`, "#7fcf5a");
+        },
         verify: (args) => {
             const reason = "player_not_verified";
             for(const p of this.game.playerBarn.livingPlayers){
