@@ -104,7 +104,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "fists",
@@ -143,7 +143,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "fists",
@@ -260,7 +260,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "slash",
@@ -320,7 +320,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "fists",
@@ -379,7 +379,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "thrust",
@@ -434,7 +434,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "fists",
@@ -493,7 +493,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "fists",
@@ -548,7 +548,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "fists",
@@ -603,7 +603,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         speed: {
             equip: 1,
-            attack: -1
+            attack: 0
         },
         anim: {
             idlePose: "fists",
@@ -1354,7 +1354,7 @@ const BaseDefs: Record<string, MeleeDef> = {
         obstacleDamage: 1,
         attack: {
             offset: {
-                x: 2.25,
+                x: 2,
                 y: 0,
             },
             rad: 1.75,

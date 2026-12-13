@@ -441,7 +441,7 @@ export class Bullet {
                 for (let i = 0; i < projCount; i++) {
                     const throwDir = v2.rotate(
                         this.dir,
-                        util.random(-projSpread, projSpread),
+                        math.deg2rad(util.random(-0.5, 0.5) * projSpread),
                     );
                     this.bulletManager.game.projectileBarn.addProjectile(
                         this.playerId,
@@ -472,7 +472,7 @@ export class Bullet {
                 for (let i = 0; i < spawnCount; i++) {
                     const spawnDir = v2.rotate(
                         this.dir,
-                        util.random(-spawnSpread, spawnSpread),
+                        math.deg2rad(util.random(-0.5, 0.5) * spawnSpread),
                     );
                     this.bulletManager.fireBullet({
                         playerId: this.playerId,

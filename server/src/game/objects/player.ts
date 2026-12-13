@@ -2611,8 +2611,10 @@ export class Player extends BaseGameObject {
             const now = this.game.startedTime;
 
             // Allow a short grace period at spawn so players who start under cover
+            // Ghillie suit is meant for hiding in foliage so it gets to skip the anti-camp checks
             // won't be immediately flagged as campers.
-            if (this.game.startedTime < camperGracePeriode + freezeTime) {
+            const outfitDef = GameObjectDefs.typeToDefSafe(this.outfit) as OutfitDef | undefined;
+            if (this.game.startedTime < camperGracePeriode + freezeTime || outfitDef?.ghillie) {
                 this.resetCamperState();
             } else {
                 // Determine how far the player has strayed from the last “anchor” point.
