@@ -75,6 +75,8 @@ export enum BuildingGroups {
     BunkerSpawns = 4,
     // Workshop
     WorkshopSpawns = 5,
+    // Blackstone, Sledgehammer
+    BlackstoneHammer = 6,
 }
 
 export enum MinDistance {
@@ -83,6 +85,7 @@ export enum MinDistance {
     SVSpawns = 600,
     SniperSpawns = 225,
     WorkshopSpawns = 250,
+    BlackstoneHammer = 150
 }
 
 export enum NoSpawnRadius {

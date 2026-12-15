@@ -313,10 +313,7 @@ export const CrateDefs: Record<string, ObstacleDef> = {
             residue: "map-case-hatchet-res-01.img",
         },
         loot: [
-            autoLoot("backpack04_cloud", 1),
-            tierLoot("tier_perks", 1, 1),
-            tierLoot("tier_ammo", 2, 3),
-            tierLoot("tier_medical", 2, 2),
+            autoLoot("tier_cloud_case", 1),
         ],
         hitParticle: "blackChip",
     }),

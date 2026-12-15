@@ -317,14 +317,6 @@ export const Comp: MapDef = {
             { name: "model94", count: 1, weight: 0.7 },
             //{ name: "", count: 1, weight: 0.3 },
         ],
-        tier_spas_hut: [
-            { name: "spas12", count: 1, weight: 0.66 },
-            { name: "spas16", count: 1, weight: 0.33 },
-        ],
-        tier_scout_hut: [
-            { name: "scout_elite", count: 1, weight: 0.75 },
-            { name: "henry", count: 1, weight: 0.25 },
-        ],
         tier_chrys_case: [
             { name: "", count: 1, weight: 5 }, // ?
             { name: "tier_katanas", count: 1, weight: 3 }, // ?
@@ -552,11 +544,11 @@ export const Comp: MapDef = {
             { name: "ak47", count: 1, weight: 0.4 }, 
         ],
         tier_chest_sniper_tea: [
-            { name: "mosin", count: 1, weight: 0.13 },  // 8%
+            { name: "mosin", count: 1, weight: 0.12 },  // 8%
             //{ name: "sv98", count: 1, weight: 0.0662 },   // 1.75%
-            { name: "scout_elite", count: 1, weight: 0.25 },
+            { name: "scout_elite", count: 1, weight: 0.3 },
             { name: "saiga", count: 1, weight: 0.35 },
-            { name: "blr", count: 1, weight: 0.3 },
+            { name: "blr", count: 1, weight: 0.25 },
             { name: "spas12", count: 1, weight: 0.7 },
             { name: "deagle", count: 1, weight: 0.25 },
             { name: "vector", count: 1, weight: 0.15 },
@@ -568,7 +560,7 @@ export const Comp: MapDef = {
             //{ name: "sv98", count: 1, weight: 0.0662 },   // 1.75%
             { name: "scout_elite", count: 1, weight: 0.45 },
             { name: "saiga", count: 1, weight: 0.3 },
-            { name: "blr", count: 1, weight: 0.3 },
+            { name: "blr", count: 1, weight: 0.25 },
             { name: "spas12", count: 1, weight: 1 },
             { name: "deagle", count: 1, weight: 0.15 },
             { name: "vector", count: 1, weight: 0.1 },
@@ -615,13 +607,22 @@ export const Comp: MapDef = {
         tier_khaki_outfit: [{ name: "outfitKhaki", count: 1, weight: 1 }],
         tier_pirate_melee: [{ name: ""/*""*/, count: 1, weight: 1 }],
         tier_hatchet: [
-            { name: "vector", count: 1, weight: 0.7 },
+            { name: "vector", count: 1, weight: 0.65 },
             { name: "mosin", count: 1, weight: 0.03 },
             { name: "tier_hawk", count: 1, weight: 0.05 },
-            { name: "origin", count: 1, weight: 0.12 },
-            { name: "pkp", count: 1, weight: 0.03 },
-            { name: "m249", count: 1, weight: 0.04 },
-            { name: "pkm", count: 1, weight: 0.03 },
+            { name: "origin", count: 1, weight: 0.1 },
+            { name: "pkp", count: 1, weight: 0.05 },
+            { name: "m249", count: 1, weight: 0.07 },
+            { name: "pkm", count: 1, weight: 0.05 },
+        ],
+        tier_cloud_case: [
+            // { name: "microuzi", count: 1, weight: 0.65 },
+            { name: "mosin", count: 1, weight: 0.03 },
+            { name: "tier_hawk", count: 1, weight: 0.05 },
+            { name: "origin", count: 1, weight: 0.1 },
+            { name: "pkp", count: 1, weight: 0.05 },
+            { name: "m249", count: 1, weight: 0.07 },
+            { name: "pkm", count: 1, weight: 0.05 },
         ],
         tier_crossing: [
             { name: "ots38", count: 1, weight: 0.2},

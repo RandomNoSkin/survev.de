@@ -989,6 +989,10 @@ export const FurnitureDefs: Record<string, ObstacleDef> = {
         loot: [autoLoot("henry", 1)],
         img: { sprite: "map-gun-mount-11.img" },
     }),
+    gun_mount_12: createGunMount({
+        loot: [autoLoot("cz600", 1)],
+        img: { sprite: "map-gun-mount-11.img" },
+    }),
     gun_mount_buck: createGunMount({
         loot: [
             autoLoot("henry", 1),
@@ -1097,7 +1101,7 @@ export const FurnitureDefs: Record<string, ObstacleDef> = {
     }),
     pot_02: createBottle({
         img: { sprite: "map-pot-02.img" },
-        loot: [tierLoot("tier_spas_hut", 1, 1)], // 66% spas12, 33% spas16
+        loot: [autoLoot("spas12", 1)],
     }),
     pot_03: createBottle({ img: { sprite: "map-pot-03.img" } }),
     pot_03b: createBottle({
@@ -1111,7 +1115,7 @@ export const FurnitureDefs: Record<string, ObstacleDef> = {
     pot_04: createBottle({ img: { sprite: "map-pot-04.img" } }),
     pot_05: createBottle({
         img: { sprite: "map-pot-05.img" },
-        loot: [tierLoot("tier_scout_hut", 1, 1), tierLoot("tier_islander_outfit", 1, 1)],
+        loot: [autoLoot("scout_elite", 1), tierLoot("tier_islander_outfit", 1, 1)],
     }),
     rack_01: createDrawer({ // (Beer Crate)
         collision: collider.createAabbExtents(v2.create(0, 0.2), v2.create(2, 1.25)),
@@ -1626,11 +1630,11 @@ export const FurnitureDefs: Record<string, ObstacleDef> = {
             height: 0.5,
             collidable: true,
             destructible: true,
-            health: 150,
+            health: 100,
             hitParticle: "tanChip",
             explodeParticle: "potBreak",
             reflectBullets: false,
-            loot: [tierLoot("tier_soda", 3, 3),],
+            loot: [tierLoot("tier_soda", 2, 3),],
             map: {
                 display: false,
                 color: 0x2aad,

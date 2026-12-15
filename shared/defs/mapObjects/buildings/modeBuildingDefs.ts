@@ -435,7 +435,7 @@ function createLargeHut(overrides: DeepPartial<BuildingDef>): BuildingDef {
                 ori: 1,
             },
             {
-                type: randomObstacleType({ gun_mount_10: 3, gun_mount_11 : 1 }),
+                type: randomObstacleType({ gun_mount_10: 3, gun_mount_07 : 1 }),
                 pos: v2.create(-5.95, 3),
                 scale: 1,
                 ori: -1,
@@ -4731,7 +4731,7 @@ function createTeaPavilion(overrides: DeepPartial<BuildingDef>, params: {
                 ori: 0,
             },
             {
-                type: randomObstacleType({ gun_mount_09: 3, gun_mount_11: 1 }),
+                type: randomObstacleType({ gun_mount_09: 3, gun_mount_07: 1 }),
                 pos: v2.create(0, 5.4),
                 scale: 1,
                 ori: 0,
@@ -5044,7 +5044,7 @@ function createWorkshop(
                 ori: 1,
             },
             {
-                type: randomObstacleType({ bookshelf_01: 2, bookshelf_02: 1 }),
+                type: "bookshelf_02",
                 pos: v2.create(-12.5, 11),
                 scale: 1,
                 ori: 0,
