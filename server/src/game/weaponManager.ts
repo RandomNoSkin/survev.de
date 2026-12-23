@@ -460,7 +460,7 @@ export class WeaponManager {
                         weapon.cooldown += itemDef.burstDelay!;
                     }
                     this.offHand = !this.offHand;
-                    weapon.cooldown += itemDef.fireDelay;
+                    weapon.cooldown += this.getFireDelay(itemDef, weapon.ammo - 1);
                 }
                 for (let i = 0; i < this.bursts.length; i++) {
                     this.bursts[i] -= dt;
@@ -557,6 +557,16 @@ export class WeaponManager {
             maxReloadAlt: weaponDef.maxReloadAlt,
             backpackFed: weaponDef.backpackFed || false,
         };
+    }
+
+    getFireDelay(weaponDef: GunDef, ammoLeft: number): number {
+        if (!weaponDef.magFireDelay) {
+            return weaponDef.fireDelay;
+        }
+
+        const missing = Math.max(this.getAmmoStats(weaponDef).maxClip - ammoLeft, 0);
+        return weaponDef.fireDelay / (1 + weaponDef.magFireDelay * missing);
+
     }
 
     isInfinite(weaponDef: GunDef): boolean {
@@ -1045,8 +1055,9 @@ export class WeaponManager {
         }
 
         const firstShotAccuracy = weapon.recoilTime <= 0;
+        const fireDelay = this.getFireDelay(itemDef, weapon.ammo - 1);
 
-        weapon.cooldown = itemDef.fireDelay;
+        weapon.cooldown = fireDelay;
         weapon.recoilTime = itemDef.recoilTime;
 
         // Check firing location
@@ -1060,7 +1071,7 @@ export class WeaponManager {
         const direction = this.player.dir;
         const toMouseLen = this.player.toMouseLen;
 
-        this.player.shotSlowdownTimer = itemDef.fireDelay;
+        this.player.shotSlowdownTimer = fireDelay;
         this.player.lastShotAt = Date.now();
 
         this.player.cancelAction();
@@ -1590,9 +1601,9 @@ export class WeaponManager {
             return;
         }
 
-        weapon.cooldown = itemDef.fireDelay;
+        weapon.cooldown = this.getFireDelay(itemDef, weapon.ammo - 1);
         weapon.recoilTime = itemDef.recoilTime;
-        this.player.shotSlowdownTimer = itemDef.fireDelay;
+        this.player.shotSlowdownTimer = this.getFireDelay(itemDef, weapon.ammo - 1);
         this.player.lastShotAt = Date.now();
         this.player.cancelAction();
 

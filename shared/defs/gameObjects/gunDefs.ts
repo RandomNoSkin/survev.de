@@ -114,6 +114,7 @@ export interface GunDef extends BaseWeaponDef {
         bulletType: string;
         count: number;
     }>;
+    magFireDelay?: number;
 }
 
 function defineGunSkin(baseType: string, params: DeepPartial<GunDef>): GunDef {
@@ -240,6 +241,7 @@ export const BaseDefs: Record<string, GunDef> = {
         bulletCount: 1,
         burstCount: 4,
         bulletType: "bullet_ump9",
+         upgraded: { gun: "modified_ump9", cost: 2 },
         headshotMult: 1,
         speed: { equip: 0, attack: 0 },
         lootImg: {
@@ -1952,6 +1954,7 @@ export const BaseDefs: Record<string, GunDef> = {
         shotSpread: 1,
         bulletCount: 1,
         bulletType: "bullet_svd",
+        upgraded: { gun: "modified_svd", cost: 5 },
         headshotMult: 1,
         speed: { equip: 0, attack: 0 },
         lootImg: {
@@ -5073,6 +5076,41 @@ export const ModifiedGunDefs: Record<string, GunDef> = {
             tint: 0xffffff,
             leftHandOffset: { x: 2.8, y: 0 },
             recoil: 1.33,
+        },
+    }),
+    modified_svd: defineGunSkin("svd", {
+        name: "SVD-63 [+]",
+        maxClip: 10,
+        maxReload: 10,
+        magFireDelay: 0.08,
+        upgraded: undefined,
+        modifiedSound: "svd_01",
+        lootImg: {
+            border: "loot-circle-outer-modified-01.img",
+        },
+        worldImg: {
+            sprite: "gun-svd-01.img",
+            scale: { x: 0.5, y: 0.5 },
+            tint: 0xffffff,
+            leftHandOffset: { x: 8, y: 0 },
+            recoil: 2,
+        },
+    }),
+    modified_ump9: defineGunSkin("ump9", {
+        name: "UMP9 [+]",
+        burstDelay: 0.015,
+        upgraded: undefined,
+        modifiedSound: "ump_01",
+        bulletType: "bullet_ump9_modified",
+        lootImg: {
+            border: "loot-circle-outer-modified-01.img",
+        },
+        worldImg: {
+            sprite: "gun-med-01.img",
+            scale: { x: 0.5, y: 0.515 },
+            tint: 1184274,
+            leftHandOffset: { x: 5.6, y: 0 },
+            recoil: 1,
         },
     }),
 }
