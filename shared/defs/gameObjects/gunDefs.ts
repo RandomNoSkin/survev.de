@@ -1592,6 +1592,7 @@ export const BaseDefs: Record<string, GunDef> = {
         shotSpread: 2.5, 
         bulletCount: 1,
         bulletType: "bullet_mkg45",
+        upgraded: { gun: "modified_mkg45", cost: 4 },
         headshotMult: 1,
         speed: { equip: 0, attack: 0 },
         lootImg: {
@@ -5111,6 +5112,22 @@ export const ModifiedGunDefs: Record<string, GunDef> = {
             tint: 1184274,
             leftHandOffset: { x: 5.6, y: 0 },
             recoil: 1,
+        },
+    }),
+    modified_mkg45: defineGunSkin("mkg45", {
+        name: "Mk45G [+]",
+        bulletType: "bullet_mkg45_modified_1",
+        upgraded: undefined,
+        modifiedSound: "mkg45_01",
+        lootImg: {
+            border: "loot-circle-outer-modified-01.img",
+        },
+        worldImg: {
+            sprite: "gun-mkg45-01.img",
+            scale: { x: 0.5, y: 0.5 },
+            tint: 0xffffff,
+            leftHandOffset: { x: 4.2, y: 0 },
+            recoil: 1.66,
         },
     }),
 }

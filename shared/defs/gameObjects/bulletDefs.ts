@@ -35,8 +35,10 @@ export interface BulletDef {
     projSpeed?: number;
     projFuseTime?: number;
     projSpread?: number;
-    spawnBulletType?: string;
-    spawnBulletCount?: number;
+    spawnBulletType?: Array<{
+        bulletType: string,
+        count: number,
+    }>;
     spawnBulletSpeed?: number;
     spawnBulletSpread?: number;
     alwaysReflect?: boolean;
@@ -399,8 +401,12 @@ export const BaseDefs: Record<string, BulletDef> = {
         tracerWidth: 0.2,
         tracerLength: 1.2,
         accelerating: -0.07,
-        spawnBulletType: "bullet_origin_modified_mini",
-        spawnBulletCount: 18,
+        spawnBulletType: [
+            {
+                bulletType: "bullet_origin_modified_mini",
+                count: 18
+            }
+        ],
         spawnBulletSpread: 360,
     },
     bullet_origin_modified_mini: {
@@ -641,6 +647,56 @@ export const BaseDefs: Record<string, BulletDef> = {
     bullet_mkg45: {
         type: "bullet",
         damage: 23.5, 
+        obstacleDamage: 1,
+        falloff: 0.8,
+        distance: 245, 
+        speed: 151, 
+        variance: 0,
+        shrapnel: false,
+        tracerColor: "45acp",
+        tracerWidth: 0.1,
+        tracerLength: 0.9,
+    },
+    bullet_mkg45_modified_1: {
+        type: "bullet",
+        damage: 0.1, 
+        obstacleDamage: 1,
+        falloff: 0.8,
+        distance: 0, 
+        speed: 151, 
+        variance: 0,
+        shrapnel: false,
+        tracerColor: "45acp",
+        tracerWidth: 0.1,
+        tracerLength: 0.9,
+        spawnBulletType: [
+            {
+                bulletType: "bullet_mkg45_modified_2",
+                count: 1
+            },
+            {
+                bulletType: "bullet_mkg45_modified_3",
+                count: 1
+            },
+        ],
+        spawnBulletSpread: 0,
+    },
+    bullet_mkg45_modified_2: {
+        type: "bullet",
+        damage: 14.1, 
+        obstacleDamage: 1,
+        falloff: 0.8,
+        distance: 245, 
+        speed: 81, 
+        variance: 0,
+        shrapnel: false,
+        tracerColor: "45acp",
+        tracerWidth: 0.1,
+        tracerLength: 0.9,
+    },
+    bullet_mkg45_modified_3: {
+        type: "bullet",
+        damage: 14.1, 
         obstacleDamage: 1,
         falloff: 0.8,
         distance: 245, 
@@ -899,8 +955,12 @@ export const BaseDefs: Record<string, BulletDef> = {
         tracerWidth: 0.1,
         tracerLength: 0.8,
         accelerating: 0.08,
-        spawnBulletType: "bullet_vss_modified_2",
-        spawnBulletCount: 2,
+        spawnBulletType: [
+            {
+                bulletType: "bullet_vss_modified_2",
+                count: 2
+            }
+        ],
         spawnBulletSpread: 9.2,
     },
     bullet_vss_modified_2: {
@@ -917,8 +977,12 @@ export const BaseDefs: Record<string, BulletDef> = {
         tracerWidth: 0.1,
         tracerLength: 0.8,
         accelerating: 0.08,
-        spawnBulletType: "bullet_vss_modified_3",
-        spawnBulletCount: 2,
+        spawnBulletType: [
+            {
+                bulletType: "bullet_vss_modified_3",
+                count: 2
+            }
+        ],
         spawnBulletSpread: 11.5,
     },
     bullet_vss_modified_3: {
@@ -1118,8 +1182,12 @@ export const BaseDefs: Record<string, BulletDef> = {
         tracerColor: "556mm",
         tracerWidth: 0.1,
         tracerLength: 0.9,
-        spawnBulletType: "bullet_hk416_modified",
-        spawnBulletCount: 2,
+        spawnBulletType: [
+            {
+                bulletType: "bullet_hk416_modified",
+                count: 2
+            }
+        ],
         spawnBulletSpread: 4.6,
     },
     bullet_m4a1: {
@@ -1149,8 +1217,12 @@ export const BaseDefs: Record<string, BulletDef> = {
         tracerColor: "556mm",
         tracerWidth: 0.1,
         tracerLength: 0.9,
-        spawnBulletType: "bullet_m4a1_mini",
-        spawnBulletCount: 2,
+        spawnBulletType: [
+            {
+                bulletType: "bullet_m4a1_mini",
+                count: 2
+            }
+        ],
         spawnBulletSpread: 40,
     },
     bullet_m4a1_mini: {

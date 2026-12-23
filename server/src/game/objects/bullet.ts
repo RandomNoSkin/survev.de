@@ -464,41 +464,47 @@ export class Bullet {
             }
 
             if (def.spawnBulletType) {
-                const spawnDef = GameObjectDefs.typeToDefSafe(def.spawnBulletType) as BulletDef;
-                assert(
-                    spawnDef.type === "bullet",
-                    `Invalid spawned bullet type: ${def.spawnBulletType}`,
-                );
-                const spawnCount = def.spawnBulletCount ?? 1;
-                const spawnSpread = def.spawnBulletSpread ?? 0;
-                const spawnSpeed = def.spawnBulletSpeed ?? spawnDef.speed;
-                const spawnSpeedMult = spawnSpeed / spawnDef.speed;
+                const typeAmount = def.spawnBulletType.length;
+                for (let i = 0; i < typeAmount; i++) {
 
-                for (let i = 0; i < spawnCount; i++) {
-                    const spawnDir = v2.rotate(
-                        this.dir,
-                        math.deg2rad(util.random(-0.5, 0.5) * spawnSpread),
+                    
+                    const spawnDef = GameObjectDefs.typeToDefSafe(def.spawnBulletType[i].bulletType) as BulletDef;
+                    assert(
+                        spawnDef.type === "bullet",
+                        `Invalid spawned bullet type: ${def.spawnBulletType}`,
                     );
-                    this.bulletManager.fireBullet({
-                        playerId: this.playerId,
-                        shotId: this.shotId,
-                        bulletType: def.spawnBulletType,
-                        gameSourceType: this.shotSourceType,
-                        mapSourceType: this.mapSourceType,
-                        damageType: this.damageType,
-                        pos: v2.copy(this.pos),
-                        dir: spawnDir,
-                        layer: this.layer,
-                        damageMult: this.damageMult,
-                        speedMult: spawnSpeedMult,
-                        distanceMult: 1,
-                        shotFx: false,
-                        shotOffhand: this.shotOffhand,
-                        modified: this.modified,
-                        lastShot: false,
-                        reflectCount: 0,
-                        reflectObjId: 0,
-                    });
+                    
+                    const spawnCount = def.spawnBulletType[i].count ?? 1;
+                    const spawnSpread = def.spawnBulletSpread ?? 0;
+                    const spawnSpeed = def.spawnBulletSpeed ?? spawnDef.speed;
+                    const spawnSpeedMult = spawnSpeed / spawnDef.speed;
+
+                    for (let j = 0; j < spawnCount; j++) {
+                        const spawnDir = v2.rotate(
+                            this.dir,
+                            math.deg2rad(util.random(-0.5, 0.5) * spawnSpread),
+                        );
+                        this.bulletManager.fireBullet({
+                            playerId: this.playerId,
+                            shotId: this.shotId,
+                            bulletType: def.spawnBulletType[i].bulletType,
+                            gameSourceType: this.shotSourceType,
+                            mapSourceType: this.mapSourceType,
+                            damageType: this.damageType,
+                            pos: v2.copy(this.pos),
+                            dir: spawnDir,
+                            layer: this.layer,
+                            damageMult: this.damageMult,
+                            speedMult: spawnSpeedMult,
+                            distanceMult: 1,
+                            shotFx: false,
+                            shotOffhand: this.shotOffhand,
+                            modified: this.modified,
+                            lastShot: false,
+                            reflectCount: 0,
+                            reflectObjId: 0,
+                        });
+                    }
                 }
             }
 
