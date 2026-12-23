@@ -185,6 +185,7 @@ export class Bullet {
     combatStims = false;
     piercing!: boolean;
     pierceCount!: number;
+    canPierce!: boolean;
     trailSaturated!: boolean;
     trailSmall!: boolean;
     trailThick!: boolean;
@@ -217,6 +218,8 @@ export class Bullet {
         const bulletDef = GameObjectDefs.typeToDefSafe(params.bulletType) as BulletDef;
 
         const variance = 1 + (params.varianceT ?? 1) * bulletDef.variance;
+
+        const maxPierce = bulletDef.maxPierce ?? GameConfig.bullet.maxPierce;
 
         this.layer = params.layer;
         this.pos = v2.copy(params.pos);
@@ -285,6 +288,7 @@ export class Bullet {
         this.modified = params.modified ?? false;
         this.piercing = params.piercing ?? bulletDef.piercing ?? false;
         this.pierceCount = params.pierceCount ?? 0;
+        this.canPierce = this.piercing && this.pierceCount < maxPierce;
         this.trailSaturated = params.trailSaturated ?? false;
         this.trailSmall = params.trailSmall ?? false;
         this.trailThick = params.trailThick ?? false;
@@ -313,7 +317,8 @@ export class Bullet {
             this.modified ||
             this.trailSaturated ||
             this.trailSmall ||
-            this.trailThick;
+            this.trailThick ||
+            this.canPierce;
 
         const nearbyObjs = this.bulletManager.game.grid.intersectLineSegment(
             this.pos,
@@ -925,6 +930,8 @@ export class Bullet {
             splinter: this.splinter,
             apRounds: this.apRounds,
             highVelocity: this.highVelocity,
+            piercing: this.piercing,
+            pierceCount: this.pierceCount,
             trailSaturated: this.trailSaturated,
             trailSmall: this.trailSmall,
             trailThick: this.trailThick,

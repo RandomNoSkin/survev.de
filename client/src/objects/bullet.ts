@@ -58,6 +58,7 @@ export class BulletBarn {
         alive: boolean;
         container: PIXI.Container;
         bulletTrail: PIXI.Sprite;
+        bulletCore: PIXI.Sprite;
         isNew: boolean;
         collided: boolean;
         scale: number;
@@ -115,6 +116,10 @@ export class BulletBarn {
             b.bulletTrail = PIXI.Sprite.from("player-bullet-trail-02.img");
             b.bulletTrail.anchor.set(0.5, 0.5);
             b.container.addChild(b.bulletTrail);
+            b.bulletCore = PIXI.Sprite.from("player-bullet-trail-02.img");
+            b.bulletCore.anchor.set(0.6, 0.5);
+            b.bulletCore.scale.set(1.2, 0.6);
+            b.bulletTrail.addChild(b.bulletCore);
             this.bullets.push(b);
         }
 
@@ -182,6 +187,9 @@ export class BulletBarn {
             tracerTint = tracerColors.saturated;
         }
         b.bulletTrail.tint = tracerTint;
+        b.bulletCore.visible = !!bullet.canPierce;
+        b.bulletCore.tint = 
+            (tracerColors as { pierceCore?: number }).pierceCore ?? 0xffffff;
         b.tracerAlphaRate = (tracerColors as { alphaRate?: number }).alphaRate;
         b.tracerAlphaMin = (tracerColors as { alphaMin?: number }).alphaMin;
         b.bulletTrail.alpha = 1;
@@ -269,6 +277,8 @@ export class BulletBarn {
                         b.bulletTrail.alpha * rate,
                     );
                 }
+
+
 
                 // Gather colliding obstacles and players
                 const colObjs: Array<{

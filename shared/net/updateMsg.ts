@@ -479,6 +479,7 @@ export class UpdateMsg implements AbstractMsg {
                     s.writeBoolean(bullet.combatStims);
                     s.writeBoolean(bullet.trailSmall);
                     s.writeBoolean(bullet.trailThick);
+                    s.writeBoolean(bullet.canPierce);
                 }
             });
 
@@ -713,6 +714,7 @@ export class UpdateMsg implements AbstractMsg {
                     bullet.combatStims = s.readBoolean();
                     bullet.trailSmall = s.readBoolean();
                     bullet.trailThick = s.readBoolean();
+                    bullet.canPierce = s.readBoolean();
                 }
 
                 return bullet;
@@ -843,6 +845,7 @@ export interface Bullet {
     combatStims: boolean;
     trailSmall: boolean;
     trailThick: boolean;
+    canPierce: boolean;
     speedMult: number;
     distanceMult: number;
     hasModifier: boolean;

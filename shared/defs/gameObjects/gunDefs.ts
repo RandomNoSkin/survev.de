@@ -4352,6 +4352,7 @@ export const ModifiedGunDefs: Record<string, GunDef> = {
         name: "CZ 600 Lux",
         fireDelay: 0.3,
         switchDelay: 0.3,
+        maxClip: 4,
         upgraded: undefined,
         lootImg: {
             sprite: "loot-weapon-cz600.img",

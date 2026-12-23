@@ -258,6 +258,7 @@ export interface TracerColors {
     apSaturated?: number;
     alphaRate?: number;
     alphaMin?: number;
+    pierceCore?: number;
 }
 
 export const GameConfig = {
@@ -265,7 +266,7 @@ export const GameConfig = {
     // the protocol we originated from was 78
     // remember to bump this every time a serialization function is changed
     // or a definition item added, removed or moved
-    protocolVersion: 1048,
+    protocolVersion: 1049,
     Action,
     Anim,
     DamageType,
@@ -648,6 +649,7 @@ export const GameConfig = {
             saturated: 0xffd9b3,
             chambered: 0xff7f00,
             apSaturated: 0xa54b0b,
+            pierceCore: 0xfeb66d,
             alphaRate: 0.92,
             alphaMin: 0.14,
         } as TracerColors,
@@ -656,6 +658,7 @@ export const GameConfig = {
             saturated: 0xffd9b3,
             chambered: 0xff7f00,
             apSaturated: 0xa54b0b,
+            pierceCore: 0xfeb66d,
             alphaRate: 0.96,
             alphaMin: 0.28,
         } as TracerColors,
@@ -664,6 +667,7 @@ export const GameConfig = {
             saturated: 0x130900,
             chambered: 0x130900,
             apSaturated: 0x130900,
+            pierceCore: 0x130900,
             alphaRate: 0.92,
             alphaMin: 0.14,
         } as TracerColors,
@@ -672,6 +676,7 @@ export const GameConfig = {
             saturated: 0xabc4ff,
             chambered: 0x4cff,
             apSaturated: 0x0000c8,
+            pierceCore: 0x6c98fe,
             alphaRate: 0.94,
             alphaMin: 0.2,
         } as TracerColors,
@@ -680,12 +685,14 @@ export const GameConfig = {
             saturated: 0xfedcdc,
             chambered: 0xff0000,
             apSaturated: 0x9f0000,
+            pierceCore: 0xfe8383,
         } as TracerColors,
         "556mm": {
             regular: 0xa9ff92,
             saturated: 0xa9ff92,
             chambered: 0x36ff00,
             apSaturated: 0x308000,
+            pierceCore: 0x63ff39,
             alphaRate: 0.92,
             alphaMin: 0.14,
         } as TracerColors,
@@ -694,12 +701,14 @@ export const GameConfig = {
             saturated: 0xfff088,
             chambered: 0xffdf00,
             apSaturated: 0xff8000,
+            pierceCore: 0xffe52f,
         } as TracerColors,
         "308sub": {
             regular: 0x252b00,
             saturated: 0x465000,
             chambered: 0x131600,
             apSaturated: 0x000a02,
+            pierceCore: 0x000a02,
             alphaRate: 0.92,
             alphaMin: 0.07,
         } as TracerColors,
@@ -708,23 +717,27 @@ export const GameConfig = {
             saturated: 0xe2e2e2,
             chambered: 0xc4c4c4,
             apSaturated: 0xc4c4c4,
+            pierceCore: 0xc4c4c4,
         } as TracerColors,
         "45acp": {
             regular: 0xecbeff,
             saturated: 0xe7acff,
             chambered: 0xb500ff,
             apSaturated: 0x470349,
+            pierceCore: 0xd265ff,
         },
         construction_item: {
             regular: 0x333333,
             saturated: 0x333333,
             chambered: 0x333333,
             apSaturated: 0x333333,
+            pierceCore: 0x333333,
         } as TracerColors,
         shrapnel: {
             regular: 0x333333,
             saturated: 0x333333,
             chambered: 0x660900,
+            pierceCore: 0x660900,
         } as TracerColors,
         frag: { regular: 0xcb0000, saturated: 0xcb0000, apSaturated: 0xcb0000 } as TracerColors,
         invis: { regular: 0, saturated: 0, chambered: 0, apSaturated: 0 } as TracerColors,

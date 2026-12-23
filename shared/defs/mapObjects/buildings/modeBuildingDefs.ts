@@ -5789,7 +5789,7 @@ function createBuckhouse(overrides: DeepPartial<BuildingDef>): BuildingDef {
                 ori: 0,
             },
             {
-                type: "gun_mount_buck",
+                type: randomObstacleType({ gun_mount_buck: 99, gun_mount_buck_rare: 1 }),
                 pos: v2.create(20.58, 14.5),
                 scale: 1.15,
                 ori: -1,

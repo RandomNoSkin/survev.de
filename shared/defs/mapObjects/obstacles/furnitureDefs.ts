@@ -991,7 +991,7 @@ export const FurnitureDefs: Record<string, ObstacleDef> = {
     }),
     gun_mount_12: createGunMount({
         loot: [autoLoot("cz600", 1)],
-        img: { sprite: "map-gun-mount-11.img" },
+        img: { sprite: "map-gun-mount-12.img" },
     }),
     gun_mount_buck: createGunMount({
         loot: [
@@ -999,6 +999,13 @@ export const FurnitureDefs: Record<string, ObstacleDef> = {
             //autoLoot("antlers", 1),
         ],
         img: { sprite: "map-gun-mount-buck.img" },
+    }),
+    gun_mount_buck_rare: createGunMount({
+        loot: [
+            autoLoot("cz600", 1),
+            //autoLoot("antlers", 1),
+        ],
+        img: { sprite: "map-gun-mount-buck-rare.img" },
     }),
     hat_mount_buck: createGunMount({
         loot: [
