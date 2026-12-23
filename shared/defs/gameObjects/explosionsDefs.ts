@@ -80,6 +80,16 @@ export const ExplosionDefs: Record<string, ExplosionDef> = {
         explosionEffectType: "barrel",
         decalType: "decal_barrel_explosion",
     },
+    explosion_silo: {
+        type: "explosion",
+        damage: 175,
+        obstacleDamage: 1.5,
+        rad: { min: 10, max: 24 },
+        shrapnelCount: 24,
+        shrapnelType: "shrapnel_barrel",
+        explosionEffectType: "silo",
+        decalType: "decal_silo_explosion",
+    },
     explosion_stove: {
         type: "explosion",
         damage: 125,

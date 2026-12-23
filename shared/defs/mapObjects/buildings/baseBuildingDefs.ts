@@ -4155,6 +4155,7 @@ export function createHut(
     params: {
         specialLoot?: BuildingChildObjType;
         ceilingImg?: string;
+        extraObjects?: BuildingDef["mapObjects"];
     },
 ): BuildingDef {
     const baseDef: BuildingDef = {
@@ -4307,6 +4308,7 @@ export function createHut(
                 scale: 1,
                 ori: 0,
             },
+            ...(params.extraObjects ?? []),
         ],
     };
     return util.mergeDeep(baseDef, overrides);
@@ -10259,6 +10261,20 @@ export const BaseBuildingDefs: Record<string, BuildingDef> = {
     }, {
         ceilingImg: "map-building-hut-ceiling-02.img",
         specialLoot: "pot_02",
+        extraObjects: [
+            {
+                type: "barrel_01",
+                pos: v2.create(-7, -26),
+                scale: 1,
+                ori: 0,
+            },
+            {
+                type: "hedgehog_01",
+                pos: v2.create(8, -35),
+                scale: 1,
+                ori: 0,
+            },
+        ],
     }),
     hut_03: createHut({
         map: {
@@ -10821,10 +10837,10 @@ export const BaseBuildingDefs: Record<string, BuildingDef> = {
             },
             {
                 type: randomObstacleType({
-                    container_01: 0.3067,
-                    container_02: 0.3067,
-                    container_03: 0.3067,
-                    container_06: 0.08,
+                    container_01: 0.29333,
+                    container_02: 0.29333,
+                    container_03: 0.29333,
+                    container_06: 0.12,
                 }),
                 pos: v2.create(-37.5, 38),
                 scale: 1,

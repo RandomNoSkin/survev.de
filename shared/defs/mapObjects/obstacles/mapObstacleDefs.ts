@@ -800,6 +800,16 @@ export const MapObstacleDefs: Record<string, ObstacleDef> = {
         img: { sprite: "map-sandbags-02.img" },
     }),
     silo_01: createSilo({}),
+    silo_02: createSilo({
+        destructible: true,
+        health: 1500,
+        img: {
+            residue: "map-smoke-res.img",
+        },
+        explosion: "explosion_silo",
+        scale: { createMin: 1, createMax: 1, destroy: 0.97 },
+        loot: [tierLoot("tier_better_throwables",4, 6)],
+    }),
     silo_01po: createSilo({
         scale: { createMin: 1, createMax: 1, destroy: 0.9 },
         destructible: true,

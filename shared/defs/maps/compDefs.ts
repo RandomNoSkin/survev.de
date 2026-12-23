@@ -410,10 +410,9 @@ export const Comp: MapDef = {
             { name: "backpack03", count: 1, weight: 0.02 },
         ],
         tier_ring_case: [
-            { name: "grozas", count: 1, weight: 0.45 }, 
-            { name: "ots38_dual", count: 1, weight: 0.12 }, 
-            { name: "pkp", count: 1, weight: 0.35 },
-            { name: "sv98", count: 1, weight: 0.08 }, 
+            { name: "grozas", count: 1, weight: 0.50 }, 
+            { name: "ots38_dual", count: 1, weight: 0.13 }, 
+            { name: "pkp", count: 1, weight: 0.37 },
         ],
         tier_chest: [
             { name: "mk12", count: 1, weight: 0.3 },
@@ -1261,6 +1260,7 @@ export const Comp: MapDef = {
                 cache_01: 1, // flare stone
                 cache_02: { odds: 0.5 }, // mosin tree
                 cache_07: 1, //barrel
+                cache_08: { odds: 0.5 },
                 tree_14: 1, //coconut tree
                 bunker_structure_01: { odds: 0.6 }, // ak74 bunker
                 bunker_structure_02: 1, // vector bunker

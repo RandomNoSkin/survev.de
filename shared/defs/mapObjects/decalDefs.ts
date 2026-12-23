@@ -119,6 +119,20 @@ export const DecalDefs: Record<string, DecalDef> = {
             zIdx: 11,
         },
     },
+    decal_silo_explosion: {
+        type: "decal",
+        collision: collider.createCircle(v2.create(0, 0), 1),
+        height: 0,
+        lifetime: { min: 10, max: 14 },
+        fadeChance: 0.6,
+        img: {
+            sprite: "map-barrel-res-01.img",
+            scale: 0.8,
+            alpha: 0.8,
+            tint: 0,
+            zIdx: 11,
+        },
+    },
     decal_smoke_explosion: {
         type: "decal",
         collision: collider.createCircle(v2.create(0, 0), 1),

@@ -409,6 +409,20 @@ const ExplosionEffectDefs: Record<string, ExplotionDef> = {
         shakeDur: 0.35,
         lifetime: 2,
     },
+    silo: {
+        burst: {
+            particle: "explosionBurst",
+            scale: 2,
+            sound: {
+                grass: "explosion_01",
+                water: "explosion_02",
+            },
+        },
+        rippleCount: 15,
+        shakeStr: 0.35,
+        shakeDur: 0.45,
+        lifetime: 2.5,
+    },
     usas: {
         burst: {
             particle: "explosionUSAS",

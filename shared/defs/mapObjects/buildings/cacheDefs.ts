@@ -573,6 +573,24 @@ export const CacheDefs: Record<string, BuildingDef> = {
             },
         ],
     }),
+    cache_08: createCache({
+        mapObjects: [
+            {
+                type: "silo_02",
+                pos: v2.create(0, 0),
+                scale: 1,
+                ori: 0,
+            },
+            {
+                type: "decal_initiative_01",
+                pos: v2.create(0, 0),
+                scale: 1.1,
+                ori: 0,
+                inheritOri: false,
+            },
+        ],
+        map: { displayType: "silo_01" },
+    }),
     cache_log_13: createCache({
         terrain: { grass: false, beach: true },
         mapObjects: [
