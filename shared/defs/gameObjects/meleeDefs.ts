@@ -1481,6 +1481,12 @@ const SkinDefs: Record<string, MeleeDef> = {
         name: "Combat Banana",
         rarity: Rarity.Epic,
         noPotatoSwap: false,
+        anim: {
+            deployAnims: ["banana_crossToss", "banana_butterfingers", "karambit_rapidSpin"],
+            deployAnimTime: 0.65,
+            idleAnims: ["banana_toss", "banana_pistol", "karambit_frontSpin"],
+            idleAnimTime: 2.0,
+        },
         lootImg: {
             sprite: "loot-melee-combat-banana.img",
         },
