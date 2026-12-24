@@ -134,6 +134,7 @@ export class LoadoutDisplay {
                 mapName: "main",
                 rulesMapName: "",
                 colors: [],
+                season: "",
                 objects: [],
                 places: [],
                 rivers: [],

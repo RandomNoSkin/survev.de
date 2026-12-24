@@ -32,6 +32,7 @@ import { Woods } from "./maps/woodsDefs.ts";
 import { WoodsSnow } from "./maps/woodsSnowDefs.ts";
 import { WoodsSpring } from "./maps/woodsSpringDefs.ts";
 import { WoodsSummer } from "./maps/woodsSummerDefs.ts";
+import { type Season } from "./season.ts";
 
 export type Atlas =
     | "loadout"
@@ -143,6 +144,7 @@ export interface MapDef {
             supplyImg?: string;
         };
     };
+    seasonalBiomes?: Partial<Record<Season, DeepPartial<MapDef["biome"]>>>;
     gameMode: {
         maxPlayers: number;
         killLeaderEnabled: boolean;
@@ -379,6 +381,7 @@ export interface MapDef {
             chooseMore?: number; // defaults to 0 if not defined
         }>;
         spawnReplacements: [Record<string, string | Array<{ type: string; weight: number }>>];
+        seasonalReplacements?: Partial<Record<Season, MapDef["mapGen"]["spawnReplacements"][0]>>;
         importantSpawns: string[];
         spawnOnRiver?: string[];
         /**

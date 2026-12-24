@@ -69,6 +69,21 @@ export const Comp: MapDef = {
             supplyImg: "map-supply-chute-01.img",
         },
     },
+    seasonalBiomes: {
+        spring: {
+            colors: { beach: 0xf4ae48, riverbank: 0x8a8a8a, grass: 0x5c910a, playerGhillie: 0x5b8e0a },
+            sound: { riverShore: "stone" },
+            particles: { camera: "falling_leaf_spring" },
+        },
+        autumn: {
+        colors: { beach: 0xefb35b, riverbank: 0x77360b, grass: 0x8e832a, playerGhillie: 0x91852c },
+        particles: { camera: "falling_leaf" },
+        },
+        winter: {
+            colors: { background: 0x093639, water: 0x0c4d51, grass: 0xbdbdbd, playerGhillie: 0xbbbbbb },
+            particles: { camera: "falling_snow_slow" },
+        },
+    },
     gameMode: {
         maxPlayers: 8,
         killLeaderEnabled: true,
@@ -1293,6 +1308,51 @@ export const Comp: MapDef = {
                 ],
             },
         ],
+        seasonalReplacements: {
+            spring: {
+                tree_01: [
+                    { type: "tree_07sp", weight: 0.8 },
+                    { type: "tree_08sp", weight: 0.2 },
+                ],
+                tree_08su: "tree_08sp", // trees around the tea house
+                bush_07: "bush_07sp",
+                cache_02: "cache_02sp",
+                },
+            autumn: {
+                tree_01: [
+                    { type: "tree_07", weight: 0.8 },
+                    { type: "tree_08", weight: 0.2 },
+                ],
+                tree_08su: "tree_08",
+                cache_02: "cache_02w",
+            },
+            winter: {
+                tree_01: "tree_10",
+                bush_01: "bush_01x",
+                bush_07: "bush_07x",
+                stone_01: "stone_01x",
+                stone_03: "stone_03x",
+                stone_04: "stone_04x",
+                crate_01: "crate_01x",
+                table_01: "table_01x",
+                table_02: "table_02x",
+                table_03: "table_03x",
+                cache_02: "cache_02x",
+                container_01: "container_01x",
+                shack_01: "shack_01x",
+                shack_02: "shack_02x",
+                outhouse_01: "outhouse_01x",
+                cabin_01: "cabin_01x",
+                hut_01: "hut_01x",
+                barn_01: "barn_01x",
+                warehouse_01: "warehouse_01x",
+                warehouse_02: "warehouse_02x",
+                police_01: "police_01x",
+                bank_01: "bank_01x",
+                teahouse_complex_01su: "teahouse_complex_01x",
+                workshop_complex_01: "workshop_complex_01w",
+            },
+        },
         importantSpawns: ["club_complex_01", "teahouse_complex_01su", "mansion_structure_01", "police_01", "bank_01", "warehouse_complex_01", "greenhouse_01", "workshop_complex_01"],
         spawnOnRiver: ["club_complex_01"/*, "reserve_complex_01"*/, "warehouse_complex_01"],
         spawnReductions: {

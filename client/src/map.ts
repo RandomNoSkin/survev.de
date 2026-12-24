@@ -35,6 +35,7 @@ import type { Player, PlayerBarn } from "./objects/player.ts";
 import type { SmokeParticle } from "./objects/smoke.ts";
 import { Structure } from "./objects/structure.ts";
 import type { Renderer } from "./renderer.ts";
+import { applySeason } from "../../shared/defs/season.ts";
 
 // Drawing
 
@@ -208,6 +209,7 @@ export class Map {
             throw new Error(`Failed loading mapDef ${this.mapName}`);
         }
         this.mapDef = util.cloneDeep(mapDef);
+        applySeason(this.mapDef, mapMsg.season)
         // custom map with the lobby's rules: same merge as the server's
         const rulesDef = mapMsg.rulesMapName ? MapDefs[mapMsg.rulesMapName as MapDefKey] : undefined;
         if (rulesDef) applyLobbyRules(this.mapDef, rulesDef);

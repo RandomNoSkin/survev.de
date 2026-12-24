@@ -28,6 +28,7 @@ import { Structure } from "./objects/structure";
 import { applyLobbyRules, CUSTOM_MAP_COLORS, CUSTOM_MAP_LIMITS, type CustomMapConfig, type CustomMapObjectLoot } from "../../../shared/defs/lobby/customMap";
 import { applyCustomMap, customSpawnOnGrass } from "./customMap";
 import { RiverCreator } from "./riverCreator";
+import { type Season, getSeason, applySeason } from "../../../shared/defs/season.ts"
 
 /** Custom lobby maps stop placing objects after this long (see GameMap.genDeadline). */
 const CUSTOM_MAP_GEN_BUDGET_MS = 3000;
@@ -253,6 +254,8 @@ export class GameMap {
     grassBounds!: AABB;
     beachBounds!: AABB;
 
+    season: Season | "" = "";
+
     seed!: number;
     msg!: net.MapMsg;
     terrain!: ReturnType<typeof generateTerrain>;
@@ -351,6 +354,8 @@ export class GameMap {
             // map's own pools win where both have one
             mapDef.lootTable = { ...rulesDef.lootTable, ...mapDef.lootTable };
         }
+        this.season = game.config.customMap ? "" : getSeason();
+        applySeason(mapDef, this.season);
         if (game.config.customMap) {
             this.customMap = applyCustomMap(mapDef, game.config.customMap);
             this.isCustomMap = true;
@@ -453,6 +458,7 @@ export class GameMap {
 
         this.msg = new net.MapMsg();
         this.msg.mapName = this.game.config.mapName;
+        this.msg.season = this.season;
         const rulesMapName = this.game.config.rulesMapName;
         this.msg.rulesMapName = rulesMapName && rulesMapName in MapDefs ? rulesMapName : "";
         const colors = this.customMap?.colors ?? {};

@@ -951,12 +951,12 @@ export const MapObstacleDefs: Record<string, ObstacleDef> = {
             residue: "map-stone-res-01cb.img",
             tint: 0xe5e5e5,
         },
-        loot: [tierLoot("tier_surviv", 2, 3), autoLoot("ak47", 1)],
+        loot: [tierLoot("tier_surviv", 2, 3), tierLoot("tier_medical", 1, 1), tierLoot("tier_flare", 1, 1)],
     }),
     stone_02w: createStone({
         map: { display: false },
         img: { tint: 0xe5e5e5 },
-        loot: [tierLoot("tier_surviv", 2, 3), autoLoot("ak47", 1)],
+        loot: [tierLoot("tier_surviv", 2, 3), tierLoot("tier_medical", 1, 1), tierLoot("tier_flare", 1, 1)],
     }),
     stone_02x: createStone({
         map: { display: false, color: 0x9ca2a8, scale: 1 },
@@ -965,7 +965,7 @@ export const MapObstacleDefs: Record<string, ObstacleDef> = {
             residue: "map-stone-res-01x.img",
             tint: 0xe5e5e5,
         },
-        loot: [tierLoot("tier_surviv", 2, 3), autoLoot("ak47", 1)],
+        loot: [tierLoot("tier_surviv", 2, 3), tierLoot("tier_medical", 1, 1), tierLoot("tier_flare", 1, 1)],
     }),
     stone_02bh: createStone({
         map: { display: false },
@@ -1632,7 +1632,7 @@ export const MapObstacleDefs: Record<string, ObstacleDef> = {
     tree_14x: createTree({
         scale: { createMin: 1.15, createMax: 1.3, destroy: 0.85 },
         collision: collider.createCircle(v2.create(0, 0), 1),
-        loot: [tierLoot("tier_coconut_outfit", 1, 3), autoLoot("coconut", 3)],
+        loot: [tierLoot("tier_coconut_outfit", 1, 1), autoLoot("coconut", 3)],
         img: {
             sprite: "map-tree-14x.img",
             scale: 0.35,

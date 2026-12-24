@@ -377,8 +377,9 @@ export const CrateDefs: Record<string, ObstacleDef> = {
     chest_03x: createRiverChest({
         img: { sprite: "map-chest-03x.img" },
         loot: [tierLoot("tier_chest_sniper", 0, 1),
-            tierLoot("tier_chest_ar", 2, 3),
-            tierLoot("tier_chest_armor", 1, 2), autoLoot("outfitWaterElem", 1)],
+            tierLoot("tier_chest_ar", 1, 2),
+            tierLoot("tier_chest_armor", 1, 2), autoLoot("outfitWaterElem", 1),
+            tierLoot("tier_river_pirate", 1, 1), tierLoot("tier_river_pirate_melee", 1, 1)],
     }),
     chest_03tr: createRiverChest({
         img: { sprite: "map-chest-03tr.img" },
@@ -438,7 +439,7 @@ export const CrateDefs: Record<string, ObstacleDef> = {
     }),
     crate_02x: createCrate({
         health: 140,
-        loot: [tierLoot("tier_soviet", 3, 5)],
+        loot: [tierLoot("tier_soviet", 3, 5), tierLoot("tier_imbel", 1, 1), tierLoot("tier_additional_scopes", 1, 1)],
         map: { display: false },
         terrain: { grass: true, beach: false },
         img: { sprite: "map-crate-02x.img" },

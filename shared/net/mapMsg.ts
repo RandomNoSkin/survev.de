@@ -3,6 +3,8 @@ import type { Collider } from "../utils/coldet.ts";
 import type { MapRiverData } from "../utils/terrainGen.ts";
 import type { Vec2 } from "../utils/v2.ts";
 import { type AbstractMsg, type BitStream, Constants } from "./net.ts";
+import { SEASONS } from "../defs/season.ts";
+import { type Season } from "../defs/season.ts";
 
 function serializeMapRiver(s: BitStream, data: MapRiverData) {
     s.writeUint8(data.width);
@@ -123,6 +125,7 @@ export class MapMsg implements AbstractMsg {
     rulesMapName = "";
     /** Custom map colors over the biome's: index into CUSTOM_MAP_COLORS + 0xRRGGBB. */
     colors: Array<{ idx: number; color: number }> = [];
+    season: Season | "" = "";
     seed = 0;
     width = 0;
     height = 0;
@@ -141,6 +144,7 @@ export class MapMsg implements AbstractMsg {
             s.writeBits(c.idx, 3);
             s.writeBits(c.color, 24);
         });
+        s.writeUint8(this.season ? SEASONS.indexOf(this.season) + 1 : 0)
         s.writeUint32(this.seed);
         s.writeUint16(this.width);
         s.writeUint16(this.height);
@@ -169,6 +173,7 @@ export class MapMsg implements AbstractMsg {
         this.mapName = s.readString(Constants.MapNameMaxLen) as MapDefKey;
         this.rulesMapName = s.readString(Constants.MapNameMaxLen);
         this.colors = s.readArray(3, () => ({ idx: s.readBits(3), color: s.readBits(24) }));
+        this.season = SEASONS[s.readUint8() -1] ?? "";
         this.seed = s.readUint32();
         this.width = s.readUint16();
         this.height = s.readUint16();
