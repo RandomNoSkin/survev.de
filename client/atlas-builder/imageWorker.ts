@@ -10,40 +10,16 @@ const tmpCanvas = createCanvas(0, 0);
 const tmpCtx = tmpCanvas.getContext("2d");
 
 /**
- * Some SVGs are just a thin wrapper around a single embedded base64 raster
- * (`<image href="data:image/png;base64,...">`). Older librsvg (e.g. on the production
- * box) can't decode `data:` URIs and renders them fully transparent, which then fails
- * edge detection ("Can't detect edges") and ships a blank sprite.
+ * Loads a sprite as a node-canvas image, sized by the SVG's own width/height.
  *
- * For a *pure* wrapper (the raster is the only content) we decode it ourselves and hand
- * the raw PNG/JPEG bytes to node-canvas, which decodes them without librsvg — fastest and
- * keeps the raster's native resolution. Returns the raster bytes, or null when the SVG has
- * real vector content (e.g. a clip-path shaping the raster) that must actually be rendered.
- */
-function extractWrapperRaster(txt: string): Buffer | null {
-    const m = txt.match(/data:image\/(?:png|jpe?g);base64,([^"']+)/);
-    if (!m) return null;
-    // Only when the embedded raster is the sole content (no vector elements to render).
-    if ((txt.match(/<image\b/g) || []).length !== 1) return null;
-    if (
-        /<(?:path|rect|circle|ellipse|polygon|polyline|line|text|tspan|use|symbol|pattern|lineargradient|radialgradient|stop|g)\b/i.test(
-            txt,
-        )
-    ) {
-        return null;
-    }
-    return Buffer.from(m[1].replace(/\s/g, ""), "base64");
-}
-
-/**
- * Loads a sprite as a node-canvas image, working around the old-librsvg `data:` URI bug.
+ * Older librsvg (e.g. the one node-canvas uses on the production box) can't decode the `data:`
+ * URI of an embedded base64 raster and renders it fully transparent, which fails edge detection
+ * ("Can't detect edges") and ships a blank sprite. SVGs that embed a raster are therefore
+ * rasterized with sharp, which bundles its own modern librsvg, and node-canvas gets the resulting
+ * PNG. Plain vector SVGs keep going straight through node-canvas.
  *
- * SVGs that embed a base64 raster but ALSO carry vector content (typically a `<clip-path>`
- * shaping the raster — e.g. player-base-outfitGalaxy/Diamond/Damascussteel) can't take the
- * pure-wrapper shortcut, and node-canvas' librsvg blanks the raster on the prod box. For those
- * we rasterize with sharp, which bundles its own modern librsvg (independent of the system one),
- * then feed node-canvas the resulting PNG — so clip + transforms are preserved and it renders on
- * every environment. Plain vector SVGs (no embedded raster) keep going straight through librsvg.
+ * Don't decode the embedded raster directly: the game derives the sprite's size from this image,
+ * so it must have the SVG's dimensions, not the raster's native resolution.
  */
 async function loadSpriteImage(fullPath: string) {
     if (!fullPath.endsWith(".svg")) return loadImage(fullPath);
@@ -51,16 +27,6 @@ async function loadSpriteImage(fullPath: string) {
     const txt = fs.readFileSync(fullPath, "utf8");
     if (!/data:image\/(?:png|jpe?g);base64,/.test(txt)) {
         return loadImage(fullPath); // plain vector SVG — librsvg handles it fine
-    }
-
-    const raster = extractWrapperRaster(txt);
-    if (raster) {
-        try {
-            return await loadImage(raster);
-        } catch {
-            // Rare: the embedded raster has a chunk node-canvas' libpng rejects. Fall
-            // through to sharp, which decodes it.
-        }
     }
 
     try {
