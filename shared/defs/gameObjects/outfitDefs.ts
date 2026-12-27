@@ -1812,7 +1812,7 @@ const SkinDefs: Record<string, OutfitDef> = {
     }),
     outfitDiamondred: defineOutfitSkin("outfitBase", {
         noDropOnDeath: true,
-        name: "Diamond Black/Red variant",
+        name: "Diamond Red",
         rarity: Rarity.Mythic,
         skinImg: {
             baseTint: 0xffffff,
@@ -1891,7 +1891,7 @@ const SkinDefs: Record<string, OutfitDef> = {
 
     outfitYellowhero: defineOutfitSkin("outfitBase", {
         noDrop: true,
-        name: "Pink Warrior",
+        name: "Yellow Hero",
         rarity: Rarity.Uncommon,
         skinImg: {
             baseTint: 0xf0ff14,
@@ -1911,7 +1911,7 @@ const SkinDefs: Record<string, OutfitDef> = {
 
     outfitDarkslayed: defineOutfitSkin("outfitBase", {
         noDrop: true,
-        name: "Pink Warrior",
+        name: "Dark Slayed",
         rarity: Rarity.Uncommon,
         skinImg: {
             baseTint: 0x385b44,
@@ -1931,7 +1931,7 @@ const SkinDefs: Record<string, OutfitDef> = {
 
     outfitBluebell: defineOutfitSkin("outfitBase", {
         noDrop: true,
-        name: "Pink Warrior",
+        name: "Blue Bell",
         rarity: Rarity.Uncommon,
         skinImg: {
             baseTint: 0xa49ad6,
@@ -1951,7 +1951,7 @@ const SkinDefs: Record<string, OutfitDef> = {
 
     outfitAegis: defineOutfitSkin("outfitBase", {
         noDrop: true,
-        name: "Pink Warrior",
+        name: "Aegis",
         rarity: Rarity.Uncommon,
         skinImg: {
             baseTint: 0x2e36ce,
@@ -1970,7 +1970,7 @@ const SkinDefs: Record<string, OutfitDef> = {
     }),
     outfitUmbra: defineOutfitSkin("outfitBase", {
         noDrop: true,
-        name: "Pink Warrior",
+        name: "Umbra",
         rarity: Rarity.Uncommon,
         skinImg: {
             baseTint: 0x380921,
