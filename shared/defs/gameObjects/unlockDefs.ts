@@ -123,6 +123,7 @@ export const _allowedOutfits = [
     "outfitPanorama",
     "outfitNordCode",
     "outfitCrimson",
+    "outfitDemon",
     "outfitGraphit",
     "outfitGlutnacht",
     "outfitKintsugi",
