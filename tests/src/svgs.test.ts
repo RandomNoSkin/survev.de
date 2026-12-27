@@ -26,6 +26,8 @@ const IGNORED_SVGS = [
     "loot-chewie-cheese-outfit.svg",
     "loot-king-galaxy-outfit.svg",
     "player-base-chewie-cheese.svg",
+    // Winter Onesie (NAMERIO/resurviv): hundreds of snowflakes
+    "player-base-outfitWinter.svg",
 ];
 
 function readDirectory(dir: string, filter?: RegExp): string[] {

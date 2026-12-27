@@ -6109,7 +6109,13 @@ export class Player extends BaseGameObject {
                             ) // verifies the old gun and new gun are the same
                         );
                         if (shouldDrop) {
-                            this.weaponManager.dropGun(newGunIdx);
+                            // (a mode where guns don't drop: the old one is just gone)
+                            const oldType = this.weapons[newGunIdx].type;
+                            if (this.game.rules?.canDrop && !this.game.rules.canDrop(this, oldType)) {
+                                this.weaponManager.setWeapon(newGunIdx, "", 0);
+                            } else {
+                                this.weaponManager.dropGun(newGunIdx);
+                            }
                         }
                     }
 
@@ -6122,6 +6128,7 @@ export class Player extends BaseGameObject {
                         newAmmo = Math.min(biggest, newAmmo + (obj.clip ?? 0));
                     }
                     this.weaponManager.setWeapon(newGunIdx, gunType, newAmmo);
+                    this.game.rules?.onGunPickup?.(this, gunType);
 
                     // always select primary slot if melee is selected
                     if (
@@ -6142,12 +6149,14 @@ export class Player extends BaseGameObject {
                     const thisQuality = this.getGearQuality(thisType);
                     amountLeft = 1;
 
-                    // role helmets and perk helmets can't be dropped in favor of another helmet, they're the "highest" tier
+                    // role helmets and perk helmets can't be dropped in favor of another helmet, they're the "highest" tier;
+                    // otherwise never swap down to worse gear (e.g. lvl3 vest for a lvl2 vest)
                     if (
-                        def.type == "helmet" &&
-                        (this.hasRoleHelmet ||
-                            (thisDef && (thisDef as HelmetDef).perk) ||
-                            (thisDef && (thisDef as HelmetDef).role))
+                        (def.type == "helmet" &&
+                            (this.hasRoleHelmet ||
+                                (thisDef && (thisDef as HelmetDef).perk) ||
+                                (thisDef && (thisDef as HelmetDef).role))) ||
+                        thisQuality > objQuality
                     ) {
                         amountLeft = 1;
                         lootToAdd = obj.type;

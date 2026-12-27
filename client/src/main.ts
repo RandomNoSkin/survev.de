@@ -1,3 +1,4 @@
+import { AdventCalendarUi } from "./ui/adventCalendar";
 import { ArenaMenu, ArenaProgressPanel } from "./ui/arenaMenu";
 import { ArenaTutorial, tutorialContext, tutorialPages } from "./ui/arenaTutorial";
 import $ from "jquery";
@@ -101,6 +102,7 @@ export class Application {
     account!: Account;
     /** main menu → Arena Loadouts (created on first open) */
     arenaMenu?: ArenaMenu;
+    adventCalendar?: AdventCalendarUi;
     arenaTutorial?: ArenaTutorial;
 
     /** The arena modes playable in the selected region now (mapNames). */
@@ -411,6 +413,8 @@ export class Application {
                 this.arenaMenu ??= new ArenaMenu(this.account);
                 this.arenaMenu.open();
             });
+            // December: the advent calendar (ui/adventCalendar.ts)
+            this.adventCalendar = new AdventCalendarUi(this.account, $("#btn-advent-calendar"));
 
             this.serverSelect.on("change", () => {
                 const group = this.serverSelect.find(":selected").val() as string;

@@ -216,6 +216,8 @@ import {
     withdrawRequest,
 } from "../../db/clans";
 import { openCrate } from "../../db/crates";
+import { getAdventStatus, openAdventDay } from "../../db/adventCalendar";
+import { type AdventOpenResponse, type AdventStatusResponse, zAdventOpenRequest } from "../../../../../shared/defs/adventCalendar";
 import { dumpItem } from "../../db/dump";
 import { buyShopOffer, getShopForUser } from "../../db/shop";
 import { isCrateType } from "../../../../../shared/defs/shop/crateConfig";
@@ -529,6 +531,19 @@ UserRouter.post("/crate/open", validateParams(zOpenCrateRequest), async (c) => {
     const { crate, key } = c.req.valid("json");
     if (!isCrateType(crate)) return c.json<OpenCrateResponse>({ success: false, error: "error" }, 200);
     return c.json<OpenCrateResponse>(await openCrate(user.id, crate, key), 200);
+});
+
+// ── Advent calendar ─────────────────────────────────────────────────────────
+/** The doors: rewards, games played on each day, which are open. */
+UserRouter.post("/advent", async (c) => {
+    const user = c.get("user")!;
+    return c.json<AdventStatusResponse>(await getAdventStatus(user.id), 200);
+});
+
+/** Opens a door (its day came, enough games played on it, not open yet). */
+UserRouter.post("/advent/open", validateParams(zAdventOpenRequest), async (c) => {
+    const user = c.get("user")!;
+    return c.json<AdventOpenResponse>(await openAdventDay(user.id, c.req.valid("json").day), 200);
 });
 
 // ── Clans ────────────────────────────────────────────────────────────────────
