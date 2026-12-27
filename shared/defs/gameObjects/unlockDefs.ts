@@ -105,7 +105,7 @@ export const _allowedOutfits = [
     "outfitTwilight",
     "outfitDotexe",
     "outfitMarbleGreen",
-    "outfitMarbelPink",
+    "outfitMarblePink",
     "outfitMarbleRed",
     "outfitSunset",
     "outfitYinyang",

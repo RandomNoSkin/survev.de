@@ -1417,7 +1417,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x3d0030,
         },
     }),
-    outfitMarblegreen: defineOutfitSkin("outfitBase", {
+    outfitMarbleGreen: defineOutfitSkin("outfitBase", {
         noDropOnDeath: true,
         name: "Marble Green",
         rarity: Rarity.Uncommon,
@@ -1436,7 +1436,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x001a0a,
         },
     }),
-    outfitMarblered: defineOutfitSkin("outfitBase", {
+    outfitMarbleRed: defineOutfitSkin("outfitBase", {
         noDropOnDeath: true,
         name: "Marble Red",
         rarity: Rarity.Uncommon,
