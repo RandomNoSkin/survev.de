@@ -141,6 +141,8 @@ export const _allowedOutfits = [
     "outfitAegis",
     "outfitUmbra",
     "outfitLog",
+    "outfitGlacier",
+    "outfitLisasRose",
 
     // resurviv skin accessories
     "outfitSnowman",

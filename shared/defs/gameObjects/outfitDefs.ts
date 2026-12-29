@@ -1398,7 +1398,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0xffffff,
         },
     }),
-    outfitMarblePink: defineOutfitSkin("outfitBase", {
+    outfitMarblePink: defineOutfitSkin("outfitBase", { // made by Tenno
         noDropOnDeath: true,
         name: "Marble Pink",
         rarity: Rarity.Uncommon,
@@ -1417,7 +1417,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x3d0030,
         },
     }),
-    outfitMarbleGreen: defineOutfitSkin("outfitBase", {
+    outfitMarbleGreen: defineOutfitSkin("outfitBase", { // made by Tenno
         noDropOnDeath: true,
         name: "Marble Green",
         rarity: Rarity.Uncommon,
@@ -1436,7 +1436,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x001a0a,
         },
     }),
-    outfitMarbleRed: defineOutfitSkin("outfitBase", {
+    outfitMarbleRed: defineOutfitSkin("outfitBase", { // made by Tenno
         noDropOnDeath: true,
         name: "Marble Red",
         rarity: Rarity.Uncommon,
@@ -1455,7 +1455,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0xcc0000,
         },
     }),
-    outfitRuin: defineOutfitSkin("outfitBase", {
+    outfitRuin: defineOutfitSkin("outfitBase", { // made by Tenno
         noDropOnDeath: true,
         name: "Ruin",
         rarity: Rarity.Rare,
@@ -1474,7 +1474,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x111111,
         },
     }),
-    outfitAuronV2: defineOutfitSkin("outfitBase", {
+    outfitAuronV2: defineOutfitSkin("outfitBase", { // made by Tenno
         noDropOnDeath: true,
         name: "AuronV2",
         rarity: Rarity.Rare,
@@ -1514,7 +1514,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
     // karambit_dotexe is the knief for this skin 
-    outfitDotexe: defineOutfitSkin("outfitBase", {
+    outfitDotexe: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDropOnDeath: true,
         name: ".EXE",
         rarity: Rarity.Epic,
@@ -1533,7 +1533,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x000000,
         },
     }),
-    outfitTwilight: defineOutfitSkin("outfitBase", {
+    outfitTwilight: defineOutfitSkin("outfitBase", { // made by Babiziank
         noDropOnDeath: true,
         name: "Twilight",
         rarity: Rarity.Epic,
@@ -1611,7 +1611,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x000000,
         },
     }),
-    outfitGalaxy: defineOutfitSkin("outfitBase", {
+    outfitGalaxy: defineOutfitSkin("outfitBase", { // made by Cooly
         noDropOnDeath: true,
         name: "Galaxy",
         rarity: Rarity.Uncommon,
@@ -1631,7 +1631,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0xffffff,
         },
     }),
-    outfitDiamond: defineOutfitSkin("outfitBase", {
+    outfitDiamond: defineOutfitSkin("outfitBase", { 
         noDropOnDeath: true,
         name: "Diamond",
         rarity: Rarity.Mythic,
@@ -1650,7 +1650,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0xf8c137,
         },
     }),
-    outfitRosepetals: defineOutfitSkin("outfitBase", {
+    outfitRosepetals: defineOutfitSkin("outfitBase", { 
         noDropOnDeath: true,
         name: "Rosepetals",
         rarity: Rarity.Common,
@@ -1670,7 +1670,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0xffffff,
         },
     }),
-    outfitGreenwheat: defineOutfitSkin("outfitBase", {
+    outfitGreenwheat: defineOutfitSkin("outfitBase", { // made by Tenno 
         noDropOnDeath: true,
         name: "Greenwheat",
         rarity: Rarity.Common,
@@ -1712,7 +1712,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitDamascussteel: defineOutfitSkin("outfitBase", {
+    outfitDamascussteel: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDropOnDeath: true,
         name: "Damascussteel",
         rarity: Rarity.Common,
@@ -1732,7 +1732,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitPurplefade: defineOutfitSkin("outfitBase", {  
+    outfitPurplefade: defineOutfitSkin("outfitBase", {   // made by Tenno //not in any shop or pass yet
         noDropOnDeath: true,
         name: "Purple Fade",
         rarity: Rarity.Common,
@@ -1752,7 +1752,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x6441a4,
         },
     }),
-    outfitPandora: defineOutfitSkin("outfitBase", {
+    outfitPandora: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDrop: true,
         name: "Pandora",
         rarity: Rarity.Uncommon,
@@ -1772,7 +1772,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitBlackpurple: defineOutfitSkin("outfitBase", {
+    outfitBlackpurple: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDrop: true,
         name: "Black Purple",
         rarity: Rarity.Rare,
@@ -1889,7 +1889,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0xffffff,
         },
     }),
-    outfitBlueLava: defineOutfitSkin("outfitBase", {
+    outfitBlueLava: defineOutfitSkin("outfitBase", {  
         noDropOnDeath: true,
         name: "Cold Magma",
         rarity: Rarity.Mythic,
@@ -1908,7 +1908,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0xffffff,
         },
     }),
-    outfitDiamondred: defineOutfitSkin("outfitBase", {
+    outfitDiamondred: defineOutfitSkin("outfitBase", { // made by Tenno and help of NotEter  //not in any shop or pass yet
         noDropOnDeath: true,
         name: "Diamond Red",
         rarity: Rarity.Mythic,
@@ -1927,7 +1927,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x000000,
         },
     }),
-    outfitPanorama: defineOutfitSkin("outfitBase", {
+    outfitPanorama: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDropOnDeath: true,
         name: "Panorama",
         rarity: Rarity.Uncommon,
@@ -1946,7 +1946,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x8e8ee8,
         },
     }),
-    outfitCrimson: defineOutfitSkin("outfitBase", {
+    outfitCrimson: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDropOnDeath: true,
         name: "Crimson-Web",
         rarity: Rarity.Uncommon,
@@ -1965,7 +1965,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x5e0c0c,
         },
     }),
-    outfitDemon: defineOutfitSkin("outfitBase", {
+    outfitDemon: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDropOnDeath: true,
         name: "Extrem Demon",
         rarity: Rarity.Uncommon,
@@ -1985,7 +1985,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitPinkwarrior: defineOutfitSkin("outfitBase", {
+    outfitPinkwarrior: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDrop: true,
         name: "Pink Warrior",
         rarity: Rarity.Uncommon,
@@ -2005,7 +2005,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitYellowhero: defineOutfitSkin("outfitBase", {
+    outfitYellowhero: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDrop: true,
         name: "Yellow Hero",
         rarity: Rarity.Uncommon,
@@ -2025,8 +2025,8 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitDarkslayed: defineOutfitSkin("outfitBase", {
-        noDrop: true,
+    outfitDarkslayed: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
+        noDrop: true, 
         name: "Dark Slayed",
         rarity: Rarity.Uncommon,
         skinImg: {
@@ -2045,7 +2045,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitBluebell: defineOutfitSkin("outfitBase", {
+    outfitBluebell: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDrop: true,
         name: "Blue Bell",
         rarity: Rarity.Uncommon,
@@ -2065,7 +2065,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitAegis: defineOutfitSkin("outfitBase", {
+    outfitAegis: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDrop: true,
         name: "Aegis",
         rarity: Rarity.Uncommon,
@@ -2084,7 +2084,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x2e36ce,
         },
     }),
-    outfitUmbra: defineOutfitSkin("outfitBase", {
+    outfitUmbra: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         noDrop: true,
         name: "Umbra",
         rarity: Rarity.Uncommon,
@@ -2104,7 +2104,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitGraphit: defineOutfitSkin("outfitBase", {
+    outfitGraphit: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         name: "Graphit",
         noDropOnDeath: true,
         rarity: Rarity.Common,
@@ -2125,7 +2125,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
 
-    outfitGlutnacht: defineOutfitSkin("outfitBase", {
+    outfitGlutnacht: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         name: "Glutnacht",
         noDropOnDeath: true,
         rarity: Rarity.Common,
@@ -2145,7 +2145,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x8b2500,
         },
     }),
-    outfitKintsugi: defineOutfitSkin("outfitBase", {
+    outfitKintsugi: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet // not sure if this gets into the game
         name: "Kintsugi",
         noDropOnDeath: true,
         rarity: Rarity.Common,
@@ -2165,7 +2165,7 @@ const SkinDefs: Record<string, OutfitDef> = {
             tint: 0x000000,
         },
     }),
-    outfitMidnight: defineOutfitSkin("outfitBase", {
+    outfitMidnight: defineOutfitSkin("outfitBase", { // made by Tenno //not in any shop or pass yet
         name: "Midnight",
         noDropOnDeath: true,
         rarity: Rarity.Common,
@@ -2186,7 +2186,7 @@ const SkinDefs: Record<string, OutfitDef> = {
         },
     }),
     
-        outfitCamopurple: defineOutfitSkin("outfitBase", {
+    outfitCamopurple: defineOutfitSkin("outfitBase", {  // made by Tenno //not in any shop or pass yet
         name: "Camouflage Purple",
         noDropOnDeath: true,
         rarity: Rarity.Common,
@@ -2204,6 +2204,47 @@ const SkinDefs: Record<string, OutfitDef> = {
         lootImg: {
             sprite: "loot-shirt-01.img",
             tint: 0x050816,
+        },
+    }),
+
+    outfitGlacier: defineOutfitSkin("outfitBase", { // made by Amber //not in any shop or pass yet
+        name: "Glacier",
+        noDropOnDeath: true,
+        rarity: Rarity.Uncommon,
+        lore: "",
+        skinImg: {
+            baseTint: 0xffffff,
+            baseSprite: "player-base-outfitGlacier.img",
+            handTint: 0xffffff,
+            handSprite: "player-hands-outfitGlacier.img",
+            footTint: 0x6dcbfa,
+            footSprite: "player-feet-02.img",
+            backpackTint: 0xffffff,
+            backpackSprite: "player-back-outfitGlacier.img",
+        },
+        lootImg: {
+            sprite: "loot-shirt-01.img",
+            tint: 0x42b8fa,
+        },
+    }),
+    outfitLisasRose: defineOutfitSkin("outfitBase", { // made by Amber //not in any shop or pass yet
+        name: "Lisas Rose",
+        noDropOnDeath: true,
+        rarity: Rarity.Uncommon,
+        lore: "",
+        skinImg: {
+            baseTint: 0xffffff,
+            baseSprite: "player-base-outfitLisasRose.img",
+            handTint: 0xffffff,
+            handSprite: "player-hands-outfitLisasRose.img",
+            footTint: 0xd5d4fa,
+            footSprite: "player-feet-02.img",
+            backpackTint: 0xffffff,
+            backpackSprite: "player-back-outfitLisasRose.img",
+        },
+        lootImg: {
+            sprite: "loot-shirt-01.img",
+            tint: 0x89a0f9,
         },
     }),
     

@@ -78,6 +78,13 @@ interface MeleeImg {
     renderOnHand?: boolean;
     leftSprite?: string;
     rightSprite?: string;
+
+    fold?: { // for animated folding knives
+        gripSprite: string;
+        bladeSprite: string;
+        hinge: Vec2;
+        closedLength: number;
+    };
 }
 
 function defineMeleeSkin(baseType: string, params: DeepPartial<MeleeDef>): MeleeDef {
@@ -378,6 +385,10 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         anim: {
             idlePose: "thrust",
+            deployAnimTime: 0.4,
+            deployAnims: ["wakizashi_pull"],
+            idleAnimTime: 1.55,
+            idleAnims: ["wakizashi_wipe"],
             attackAnims: ["cut","cutReverseShort"],
         },
         sound: {
@@ -490,6 +501,8 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         anim: {
             idlePose: "fists",
+            deployAnimTime: 0.4,
+            deployAnims: ["ursus_reverse"],
             attackAnims: ["cut", "thrust"],
         },
         sound: {
@@ -544,6 +557,8 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         anim: {
             idlePose: "fists",
+            deployAnimTime: 0.5,
+            deployAnims: ["flip_open"],
             attackAnims: ["cut", "thrust"],
         },
         sound: {
@@ -562,6 +577,12 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         worldImg: {
             sprite: "loot-melee-flip-technical.img",
+            fold: {
+                gripSprite: "loot-melee-flip-technical-grip.img",
+                bladeSprite: "loot-melee-flip-technical-blade.img",
+                hinge: { x: 1.93, y: 8.33 },
+                closedLength: 0.62,
+            },
             pos: {
                 x: 2.5,
                 y: -35.5,
@@ -598,7 +619,10 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         anim: {
             idlePose: "fists",
+            deployAnimTime: 0.4,
+            deployAnims: ["bowie_slash"],
             attackAnims: ["cut", "thrust"],
+        
         },
         sound: {
             pickup: "frag_pickup_01",
@@ -928,6 +952,8 @@ const BaseDefs: Record<string, MeleeDef> = {
         },
         anim: {
             idlePose: "meleeNaginata",
+            deployAnimTime: 0.4,
+            deployAnims: ["naginata_whirl"],
             attackAnims: ["naginataSwing"],
         },
         sound: {
@@ -1748,6 +1774,10 @@ const SkinDefs: Record<string, MeleeDef> = {
         lootImg: { sprite: "loot-melee-flip-technical.img" },
         worldImg: {
             sprite: "loot-melee-flip-technical.img",
+            fold: {
+                gripSprite: "loot-melee-flip-technical-grip.img",
+                bladeSprite: "loot-melee-flip-technical-blade.img",
+            },
         },
     }),
     flip_pyrotechnical: defineMeleeSkin("flip", { // above OC design
@@ -1758,6 +1788,10 @@ const SkinDefs: Record<string, MeleeDef> = {
         lootImg: { sprite: "loot-melee-flip-pyrotechnical.img" },
         worldImg: {
             sprite: "loot-melee-flip-pyrotechnical.img",
+            fold: {
+                gripSprite: "loot-melee-flip-pyrotechnical-grip.img",
+                bladeSprite: "loot-melee-flip-pyrotechnical-blade.img",
+            },
         },
     }),
     flip_eclipse: defineMeleeSkin("flip", { // above OC design, suggested by v0dka and Mikael
@@ -1768,6 +1802,10 @@ const SkinDefs: Record<string, MeleeDef> = {
         lootImg: { sprite: "loot-melee-flip-eclipse.img" },
         worldImg: {
             sprite: "loot-melee-flip-eclipse.img",
+            fold: {
+                gripSprite: "loot-melee-flip-eclipse-grip.img",
+                bladeSprite: "loot-melee-flip-eclipse-blade.img",
+            },
         },
     }),
     ursus_rugged: defineMeleeSkin("ursus", { // above OC design
@@ -1963,6 +2001,10 @@ const SkinDefs: Record<string, MeleeDef> = {
     }),
     naginata_daemon: defineMeleeSkin("naginata", {
         name: "Naginata Daemon",
+        anim: {
+            idleAnimTime: 1.14,
+            idleAnims: ["naginata_storm"],
+        },
         lootImg: { sprite: "loot-melee-naginata-daemon.img" },
         worldImg: { sprite: "loot-melee-naginata-daemon.img" },
     }),

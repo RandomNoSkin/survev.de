@@ -217,6 +217,7 @@ export class Player implements AbstractObject {
     objectLSprite = createSprite();
     objectRSprite = createSprite();
     meleeSprite = createSprite();
+    meleeBladeSprite = createSprite();
     bodySubmergeSprite = createSprite();
     handLSubmergeSprite = createSprite();
     handRSubmergeSprite = createSprite();
@@ -420,6 +421,7 @@ export class Player implements AbstractObject {
 
         this.handRContainer.addChild(this.gunRSprites.container);
         this.handRContainer.addChild(this.meleeSprite);
+        this.handRContainer.addChild(this.meleeBladeSprite);
         this.handRContainer.addChild(this.handRSprite);
         this.handRContainer.addChild(this.objectRSprite);
 
@@ -2142,6 +2144,7 @@ export class Player implements AbstractObject {
         e(this.footRContainer, this.bones[Bones.FootR]);
 
         // Melee deploy/idle anims move the melee independently of the hand via the MeleeR bone.
+        this.meleeBladeSprite.visible = false;
         const activeWeapDef = GameObjectDefs.typeToDefSafe(this.m_netData.m_activeWeapon);
         if (activeWeapDef?.type === "melee" && activeWeapDef.worldImg) {
             const meleeBone = this.bones[Bones.MeleeR];
@@ -2154,6 +2157,35 @@ export class Player implements AbstractObject {
             this.meleeSprite.position.set(-meleeBone.pivot.x, -meleeBone.pivot.y);
 
             this.meleeSprite.scale.set(imgDef.scale.x / bodyScale, imgDef.scale.y / bodyScale);
+         const fold = imgDef.fold;
+            if (fold) {
+                const folding = this.currentAnim() === Anim.DeployMelee && this.meleeSprite.visible;
+                this.meleeSprite.texture = PIXI.Texture.from(folding ? fold.gripSprite : imgDef.sprite);
+
+                if (folding) {
+                    const bladeRot = this.bones[Bones.BladeR].rot;
+                    const open = math.clamp(1 - math.rad2deg(bladeRot) / 191, 0, 1);
+                    const length = math.lerp(math.min(open * 1.7, 1), fold.closedLength, 1);
+
+                    const blade = this.meleeBladeSprite;
+                    const scale = this.meleeSprite.scale;
+                    const hinge = v2.add(fold.hinge, pos);
+                    const offset = v2.rotate(
+                        v2.create(hinge.x * scale.x, hinge.y * scale.y),
+                        this.meleeSprite.rotation,
+                    );
+                    blade.texture = PIXI.Texture.from(fold.bladeSprite);
+                    blade.tint = imgDef.tint;
+                    blade.pivot.set(fold.hinge.x, fold.hinge.y);
+                    blade.position.set(
+                        this.meleeSprite.position.x + offset.x,
+                        this.meleeSprite.position.y + offset.y,
+                    );
+                    blade.rotation = this.meleeSprite.rotation + bladeRot;
+                    blade.scale.set(scale.x, scale.y * length);
+                    blade.visible = true;
+                }
+            }
         }
 
         const t = activeWeapDef as GunDef;
